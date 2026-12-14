@@ -233,6 +233,25 @@ export const ventures: Venture[] = [
   },
 ];
 
+/** Stage and category as one plain sentence, e.g. "Pilot. Clean cooking energy, hardware." */
+export const ventureMeta = (v: Venture) => {
+  const parts = v.category.split(" · ");
+  const list = [parts[0], ...parts.slice(1).map((p) => p.charAt(0).toLowerCase() + p.slice(1))].join(", ");
+  return `${v.stage}. ${list}.`;
+};
+
 export const getVenture = (slug: string) => ventures.find((v) => v.slug === slug);
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/** Linked attribution for licensed photos. */
+export const PhotoCredit = ({ credit }: { credit: NonNullable<VentureImage["credit"]> }) => {
+  const [who, licence] = credit.text.replace(/\)$/, "").split(" (");
+  return (
+    <>
+      Photo:{" "}
+      <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{who}</a>,{" "}
+      <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{licence}</a>
+    </>
+  );
+};
