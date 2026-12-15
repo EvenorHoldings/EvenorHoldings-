@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import mark from "@/assets/evenor-mark-144.webp";
+import { ventures } from "@/data/ventures";
+const mark = "/logo.png";
 
 const link = "inline-flex min-h-11 items-center underline-offset-4 hover:text-white hover:underline transition-colors";
 const nav = [
@@ -25,6 +26,11 @@ const Footer = () => (
         </ul>
       </nav>
     </div>
+    <nav aria-label="Portfolio" className="container-wide mt-8">
+      <ul className="flex flex-wrap gap-x-8 text-[15px]">
+        {ventures.map((v) => <li key={v.slug}><Link to={`/ventures/${v.slug}`} className={link}>{v.name}</Link></li>)}
+      </ul>
+    </nav>
     <div className="container-wide mt-12 flex flex-col gap-2 text-sm md:flex-row md:items-center md:justify-between">
       <p>Evenor Holdings (Pty) Ltd, Reg. No. K2025/717968, Cape Town. © 2026</p>
       <ul className="flex gap-6">

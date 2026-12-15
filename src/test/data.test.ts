@@ -3,9 +3,12 @@ import { sectors } from "@/data/sectors";
 import { sectorNav } from "@/data/sectorNav";
 import { ventures } from "@/data/ventures";
 import { legalDocs } from "@/data/legal";
-import { siteRoutes } from "../../scripts/generate-sitemap.mjs";
+import { buildSitemap, siteRoutes } from "../../scripts/generate-sitemap.mjs";
 
 describe("site data", () => {
+  it("omits sitemap modification dates without authoritative page timestamps", () => {
+    expect(buildSitemap()).not.toContain("<lastmod>");
+  });
   it("links Elections Intelligence to its public platform", () => {
     const ei = ventures.find((v) => v.slug === "elections-intelligence");
     expect(ei?.primaryCta.href).toBe("https://electionsintelligence.org/");

@@ -14,7 +14,7 @@ const slugsFrom = (file) =>
 /** Every indexable route, with sitemap hints. */
 export function siteRoutes() {
   const data = {
-    ventures: slugsFrom("src/data/ventures.ts"),
+    ventures: slugsFrom("src/data/ventures.tsx"),
     sectors: slugsFrom("src/data/sectors.ts"),
     insights: slugsFrom("src/data/insights.ts"),
     legal: slugsFrom("src/data/legal.ts"),

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { contactHref } from "@/lib/site";
-import mark from "@/assets/evenor-mark-144.webp";
+const mark = "/logo.png";
 
 const links = [
   { label: "Ventures", to: "/ventures" },

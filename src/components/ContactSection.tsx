@@ -92,14 +92,13 @@ const ContactSection = () => {
       className="section-pad"
       style={{
         background:
-          "linear-gradient(135deg, hsl(var(--navy)) 0%, hsl(var(--navy-light)) 100%)",
+          "hsl(var(--navy))",
       }}
     >
       <div className="container-wide">
         <div
           className="text-center mb-14 text-white max-w-4xl mx-auto"
         >
-          <p className="gold-label mb-4">Start a Conversation</p>
           <h2 className="display-lg text-white mb-6">
             Building something? Let's talk.
           </h2>
@@ -110,9 +109,9 @@ const ContactSection = () => {
           <p className="lg:hidden mt-5 text-sm text-white/75">Mon–Fri · 08:00–17:00 SAST · Meetings by appointment</p>
         </div>
 
-        <div className="grid lg:grid-cols-[2fr_3fr] shadow-2xl max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-[2fr_3fr]  max-w-6xl mx-auto">
           <div
-            className="hidden lg:flex relative bg-cover bg-center min-h-full border-r-4 border-current flex-col justify-end p-10 text-white"
+            className="hidden lg:flex relative bg-cover bg-center min-h-full border-current flex-col justify-end p-10 text-white"
             style={{
               backgroundImage:
                 `url(${IMG.corridor})`,
@@ -132,7 +131,7 @@ const ContactSection = () => {
 
           <div className="bg-white p-8 md:p-10">
             {submitted ? (
-              <div className="bg-navy-deep/5 border-l-4 border-current p-10 text-center" role="status" aria-live="polite">
+              <div className="bg-navy-deep/5 border-current p-10 text-center" role="status" aria-live="polite">
                 <p className="gold-label gold-ink mb-4">Received</p>
                 <p className="text-navy font-display text-2xl md:text-3xl leading-snug mb-4">
                   Thank you.
