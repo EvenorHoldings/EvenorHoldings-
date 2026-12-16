@@ -5,4 +5,4 @@
 - [x] Align homepage, About, directory, detail navigation and footer around four independent ventures.
 - [x] Verify 390px, 1280px and 1440px layouts, mobile menu, links, image credits, local fonts and absence of overflow/runtime errors.
 - [x] Pass all 17 tests and prerender all 24 pages.
-- [ ] Deploy to the existing Vercel branch only when the owner requests deployment.
+- [x] Deploy the verified redesign to the existing Vercel branch and check www.evenor.org on desktop and mobile.
