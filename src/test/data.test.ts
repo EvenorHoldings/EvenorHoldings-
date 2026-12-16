@@ -1,13 +1,20 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { sectors } from "@/data/sectors";
 import { sectorNav } from "@/data/sectorNav";
 import { ventures } from "@/data/ventures";
 import { legalDocs } from "@/data/legal";
-import { buildSitemap, siteRoutes } from "../../scripts/generate-sitemap.mjs";
+import { buildSitemap, ORIGIN, siteRoutes } from "../../scripts/generate-sitemap.mjs";
 
 describe("site data", () => {
   it("omits sitemap modification dates without authoritative page timestamps", () => {
     expect(buildSitemap()).not.toContain("<lastmod>");
+  });
+
+  it("uses the canonical public origin for robots and every sitemap entry", () => {
+    expect(ORIGIN).toBe("https://evenor.org");
+    expect(readFileSync("public/robots.txt", "utf8")).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
+    for (const route of siteRoutes()) expect(buildSitemap()).toContain(`<loc>${ORIGIN}${route.loc}</loc>`);
   });
   it("links Elections Intelligence to its public platform", () => {
     const ei = ventures.find((v) => v.slug === "elections-intelligence");
