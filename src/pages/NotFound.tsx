@@ -30,14 +30,12 @@ const NotFound = () => {
               `url(${IMG.capetown})`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy/90 to-navy-deep" />
+        <div className="absolute inset-0 bg-navy/85" />
 
         <div className="container-wide relative py-32 md:py-40 text-white">
-          <p className="gold-label mb-6">Error 404 · Route Unavailable</p>
           <h1 className="display-xl mb-6">
-            Off the Map.
+            Page not found.
           </h1>
-          <div className="h-[3px] w-16 bg-gold mb-8" />
           <p className="text-white/75 font-light text-[17px] md:text-[18px] max-w-2xl leading-relaxed mb-10">
             There is nothing at this address. The page may have moved or never existed.
             Try one of the links below.
@@ -46,7 +44,7 @@ const NotFound = () => {
           <div className="flex flex-wrap gap-4 mb-16">
             <Link to="/" className="btn-gold">
               <Home size={16} className="mr-2" />
-              Return Home
+              Return home
             </Link>
             <Link to="/ventures" className="btn-outline-white">
               <Compass size={16} className="mr-2" />
@@ -57,14 +55,14 @@ const NotFound = () => {
               className="btn-outline-white"
             >
               <ArrowLeft size={16} className="mr-2" />
-              Go Back
+              Go back
             </button>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 max-w-4xl border border-white/10">
             {[
               { label: "Ventures", href: "/ventures" },
-              { label: "Capabilities", href: "/#capabilities" },
+              { label: "Insights", href: "/insights" },
               { label: "About the group", href: "/about" },
               { label: "Contact", href: "/contact" },
             ].map((l) => (
@@ -73,17 +71,14 @@ const NotFound = () => {
                 to={l.href}
                 className="bg-navy-deep hover:bg-navy-light transition-colors p-6 group"
               >
-                <div className="text-[10px] tracking-[0.22em] uppercase text-gold mb-2">
-                  Continue to
-                </div>
-                <div className="font-display text-white text-lg group-hover:text-gold transition-colors">
+                <div className="font-display text-white text-lg group-hover:underline transition-colors">
                   {l.label} →
                 </div>
               </Link>
             ))}
           </div>
 
-          <p className="text-white/40 text-xs tracking-[0.22em] uppercase mt-12">
+          <p className="text-white/75 text-sm mt-12">
             Attempted path: <span className="text-white/70">{attempted}</span>
           </p>
         </div>

@@ -10,7 +10,7 @@ interface PageHeroProps {
   height?: string;
 }
 
-const PageHero = ({ eyebrow, title, breadcrumb, image, height = "60vh" }: PageHeroProps) => {
+const PageHero = ({ title, breadcrumb, image, height = "60vh" }: PageHeroProps) => {
   const source = sourceFor(image);
   return (
     <section
@@ -28,30 +28,27 @@ const PageHero = ({ eyebrow, title, breadcrumb, image, height = "60vh" }: PageHe
           aria-hidden
           priority
           sizes="100vw"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-25"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/40" />
       <div className="relative container-wide pt-40 pb-16 md:pb-20">
-        <nav aria-label="Breadcrumb" className="mb-6 text-white/70 text-[11px] tracking-[0.14em] uppercase font-medium">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/75">
           {breadcrumb.map((b, i) => (
             <span key={b.label}>
               {b.href ? (
-                <Link to={b.href} className="hover:text-gold transition-colors">
+                <Link to={b.href} className="underline underline-offset-4 hover:text-white transition-colors">
                   {b.label}
                 </Link>
               ) : (
-                <span className="text-gold">{b.label}</span>
+                <span className="text-white" aria-current="page">{b.label}</span>
               )}
               {i < breadcrumb.length - 1 && <span className="mx-3 text-white/40">/</span>}
             </span>
           ))}
         </nav>
-        {eyebrow && <p className="gold-label mb-4">{eyebrow}</p>}
         <h1 className="display-xl text-white max-w-4xl">
           {title}
         </h1>
-        <div className="mt-8 h-px w-12 bg-gold" aria-hidden="true" />
       </div>
     </section>
   );

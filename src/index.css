@@ -8,16 +8,16 @@
     --navy: 213 72% 16%;             /* #0B2545 */
     --navy-deep: 214 60% 7%;         /* #070F1C */
     --navy-light: 216 60% 26%;       /* #1B3A6B */
-    --gold: 42 54% 54%;              /* #C9A24B */
+    --gold: 44 54% 54%;              /* #C9A84C */
     --gold-bright: 43 65% 62%;
     --gold-ink: 41 88% 27%;          /* accessible gold for light surfaces */
 
     --charcoal: 240 3% 12%;          /* #1C1C1E */
-    --offwhite: 43 30% 95.5%;        /* #F7F5F0 */
+    --offwhite: 216 26% 96%;         /* #F3F5F8 cool page ground */
     --ink: 222 47% 11%;              /* #0F172A */
-    --mist: 218 33% 95%;             /* #EEF1F6 */
+    --mist: 216 29% 93%;             /* #E9EDF3 */
     --navy-footer: 213 73% 12%;      /* #081B33 */
-    --midgray: 220 12% 41%;          /* #5B6475 */
+    --midgray: 218 13% 37%;          /* #525B6B */
     --pure-white: 0 0% 100%;
     --smoke: 220 20% 97%;
 
@@ -40,8 +40,8 @@
     --destructive-foreground: 0 0% 100%;
     --border: 220 13% 88%;
     --input: 220 13% 88%;
-    --ring: var(--gold);
-    --radius: 2px;
+    --ring: var(--navy);
+    --radius: 0px;
   }
 }
 
@@ -52,47 +52,52 @@
     @apply antialiased;
     background: hsl(var(--offwhite));
     color: hsl(var(--charcoal));
-    font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     @apply text-base leading-7;
   }
   h1, h2, h3, h4, .font-display {
-    font-family: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Newsreader', 'Iowan Old Style', Georgia, ui-serif, serif;
+    letter-spacing: -0.015em;
   }
-  h1, h2, h3, h4 { @apply font-semibold; text-wrap: balance; }
+  h1, h2, h3, h4 { font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button { cursor: pointer; }
+  ::selection { background: hsl(var(--gold)); color: hsl(var(--navy)); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 
 @layer components {
   /* Layout: mobile-first, generous whitespace */
   .container-wide { @apply max-w-[1200px] mx-auto px-6 lg:px-12; }
   .section-home   { @apply py-24 lg:py-40; }
-  .home-h1 { font-size: clamp(2.75rem, 7vw, 6rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
-  .home-h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .home-h1 { font-size: clamp(2.75rem, 7vw, 6rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1; }
+  .home-h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  /* The one highlight idea: the square frame from the Evenor mark, drawn around a phrase. */
+  .framed { display: inline-block; white-space: nowrap; padding: 0.02em 0.16em 0.08em; border: 0.05em solid hsl(var(--gold)); }
   .home-body { font-size: 18px; line-height: 1.6; max-width: 62ch; }
-  .eyebrow-sm { @apply text-xs font-semibold uppercase tracking-[0.14em]; }
-  .btn-primary { @apply inline-flex h-[52px] items-center justify-center rounded-xl px-7 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4; background: hsl(var(--gold)); color: hsl(var(--navy)); outline-color: hsl(var(--gold)); }
+  .eyebrow-sm { @apply text-sm font-semibold; }
+  .btn-primary { @apply inline-flex h-[52px] items-center justify-center px-7 text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4; background: hsl(var(--gold)); color: hsl(var(--navy)); outline-color: hsl(var(--gold)); }
   .btn-primary:hover { background: hsl(var(--gold-bright)); }
-  .link-arrow { @apply inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold; }
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
-  .reveal.is-in { opacity: 1; transform: none; }
+  .btn-primary:active, .btn-gold:active { transform: translateY(1px); }
+  .link-arrow { @apply inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current; }
   .section-pad    { @apply py-24 lg:py-40; }
   .section-pad-sm { @apply py-14 md:py-20; }
 
-  /* Type system: Space Grotesk for display, DM Sans for text. One scale, used everywhere. */
-  .eyebrow    { @apply text-xs font-semibold uppercase tracking-[0.14em]; }
-  .display-xl { @apply font-display font-semibold; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; letter-spacing: -0.02em; }
-  .display-lg { @apply font-display font-semibold; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
-  .display-md { @apply font-display text-2xl sm:text-3xl font-semibold leading-tight tracking-tight; }
+  /* Type system: Newsreader for display, IBM Plex Sans for text. One scale, used everywhere. */
+  .eyebrow    { @apply text-sm font-semibold; }
+  .display-xl { @apply font-display font-medium; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .display-lg { @apply font-display font-medium; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .display-md { @apply font-display text-2xl sm:text-3xl font-medium leading-tight tracking-tight; }
 
   /* Legacy alias kept for existing pages */
   .gold-label {
     @apply eyebrow;
-    color: hsl(var(--gold));
+    color: currentColor; opacity: 0.7;
   }
 
   /* Accessible gold for light backgrounds (WCAG AA on offwhite/white) */
-  .gold-ink { color: hsl(var(--gold-ink)); }
+  .gold-ink { color: hsl(var(--midgray)); }
 
   .nav-underline { position: relative; }
   .nav-underline::after {
@@ -100,7 +105,7 @@
     position: absolute;
     left: 0; bottom: -6px;
     width: 0; height: 2px;
-    background: hsl(var(--gold));
+    background: currentColor;
     transition: width 0.3s ease;
   }
   .nav-underline:hover::after { width: 100%; }
@@ -108,7 +113,7 @@
   .btn-gold,
   .btn-outline-white,
   .btn-outline-navy {
-    @apply inline-flex min-h-[52px] items-center justify-center rounded-xl px-7 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4;
+    @apply inline-flex min-h-[52px] items-center justify-center px-7 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4;
   }
   .btn-gold { background: hsl(var(--gold)); color: hsl(var(--navy)); outline-color: hsl(var(--gold)); }
   .btn-gold:hover { background: hsl(var(--gold-bright)); }
@@ -116,20 +121,18 @@
   .btn-outline-white { @apply border; border-color: rgba(255,255,255,0.6); color: #fff; outline-color: #fff; }
   .btn-outline-white:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
 
-  .btn-outline-navy { @apply border; border-color: hsl(var(--navy) / 0.3); color: hsl(var(--navy)); outline-color: hsl(var(--gold)); }
+  .btn-outline-navy { @apply border; border-color: hsl(var(--navy) / 0.3); color: hsl(var(--navy)); outline-color: hsl(var(--navy)); }
   .btn-outline-navy:hover { border-color: hsl(var(--navy)); background: hsl(var(--navy) / 0.04); }
 
   .sector-card {
-    @apply relative bg-white p-8 rounded-sm transition-shadow duration-200;
+    @apply relative bg-white p-8 transition-shadow duration-200;
     border: 1px solid hsl(var(--border));
-    border-left: 3px solid hsl(var(--gold));
   }
   .sector-card:hover { box-shadow: 0 8px 32px rgba(11,37,69,0.10); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

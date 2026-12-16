@@ -9,10 +9,10 @@ export default {
     container: { center: true, padding: "2rem", screens: { "2xl": "1400px" } },
     extend: {
       fontFamily: {
-        display: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Newsreader', '"Iowan Old Style"', 'Georgia', 'ui-serif', 'serif'],
         // Venture brand wordmarks only (Moodies). System serif stack: no extra font download.
         brandserif: ['"Iowan Old Style"', '"Palatino Linotype"', 'Palatino', 'Georgia', 'ui-serif', 'serif'],
-        sans: ['"Inter Variable"', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -47,8 +47,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.6s cubic-bezier(0.25,0.1,0.25,1) both",
-        "fade-in": "fade-in 0.5s ease-out both",
+        "fade-up": "fade-up 0.35s cubic-bezier(0.25,0.1,0.25,1) both",
+        "fade-in": "fade-in 0.3s ease-out both",
       },
     },
   },

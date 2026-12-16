@@ -3,8 +3,11 @@ import calm from "@/assets/ventures/moodies-calm-800.webp";
 import gummies from "@/assets/ventures/moodies-gummies-600.webp";
 import cookies from "@/assets/ventures/moodies-cookies-600.webp";
 import brownie from "@/assets/ventures/moodies-brownie-600.webp";
-const STELLENBOSCH_PHOTO =
-  "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Stellenbosch_university_campus.jpg/1280px-Stellenbosch_university_campus.jpg";
+import stellenbosch from "@/assets/ventures/res360-stellenbosch-1280.webp";
+
+/** OSTO pilot link; override with VITE_OSTO_PILOT_URL. */
+export const OSTO_PILOT_URL: string =
+  import.meta.env.VITE_OSTO_PILOT_URL || "https://osto.lovable.app/pilot";
 
 export type VentureStage = "Trading" | "Pilot" | "In development" | "Live";
 
@@ -136,7 +139,7 @@ export const ventures: Venture[] = [
     ],
     capabilities: ["petrochemicals", "logistics"],
     url: `https://osto.lovable.app/?${UTM}`,
-    primaryCta: { label: "Join the pilot", href: `https://osto.lovable.app/pilot?${UTM}` },
+    primaryCta: { label: "Join the pilot", href: `${OSTO_PILOT_URL}${OSTO_PILOT_URL.includes("?") ? "&" : "?"}${UTM}` },
     secondaryCta: { label: "Visit the OSTO site", href: `https://osto.lovable.app/?${UTM}` },
     seo: {
       title: "OSTO | Cooking Energy From Filtered Waste Oil | Evenor Holdings",
@@ -146,7 +149,7 @@ export const ventures: Venture[] = [
     theme: {
       surface: "#0F1F3A",
       ink: "#FFFFFF",
-      accent: "#D4A53A",
+      accent: "hsl(var(--offwhite))",
     },
   },
   {
@@ -182,7 +185,7 @@ export const ventures: Venture[] = [
       accent: "hsl(var(--gold-ink))",
     },
     cover: {
-      src: STELLENBOSCH_PHOTO,
+      src: stellenbosch,
       alt: "Historic buildings and trees on the Stellenbosch University campus in Stellenbosch, Western Cape",
       width: 1280,
       height: 960,
@@ -230,6 +233,25 @@ export const ventures: Venture[] = [
   },
 ];
 
+/** Stage and category as one plain sentence, e.g. "Pilot. Clean cooking energy, hardware." */
+export const ventureMeta = (v: Venture) => {
+  const parts = v.category.split(" · ");
+  const list = [parts[0], ...parts.slice(1).map((p) => p.charAt(0).toLowerCase() + p.slice(1))].join(", ");
+  return `${v.stage}. ${list}.`;
+};
+
 export const getVenture = (slug: string) => ventures.find((v) => v.slug === slug);
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/** Linked attribution for licensed photos. */
+export const PhotoCredit = ({ credit }: { credit: NonNullable<VentureImage["credit"]> }) => {
+  const [who, licence] = credit.text.replace(/\)$/, "").split(" (");
+  return (
+    <>
+      Photo:{" "}
+      <a href={credit.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{who}</a>,{" "}
+      <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{licence}</a>
+    </>
+  );
+};

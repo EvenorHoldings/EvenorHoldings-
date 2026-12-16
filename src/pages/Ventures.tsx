@@ -46,7 +46,7 @@ const Ventures = () => (
           South Africa, own them, and give them the group's capabilities to draw on. Here is what we are
           building today.
         </p>
-        <div className="grid gap-8">
+        <div className="grid gap-24 lg:gap-32">
           {ventures.map((v) => (
             <VentureCard key={v.slug} venture={v} />
           ))}

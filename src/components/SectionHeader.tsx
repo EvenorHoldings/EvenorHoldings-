@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 interface SectionHeaderProps {
-  eyebrow: string;
+  /** Kept for callers; no longer rendered. The heading stands on its own. */
+  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   /** Light text for dark sections. */
@@ -10,9 +11,8 @@ interface SectionHeaderProps {
   id?: string;
 }
 
-const SectionHeader = ({ eyebrow, title, intro, inverse, align = "left", id }: SectionHeaderProps) => (
+const SectionHeader = ({ title, intro, inverse, align = "left", id }: SectionHeaderProps) => (
   <div className={`max-w-3xl mb-12 md:mb-16 ${align === "center" ? "mx-auto text-center" : ""}`}>
-    <p className={`eyebrow mb-4 ${inverse ? "text-gold" : "gold-ink"}`}>{eyebrow}</p>
     <h2 id={id} className={`display-lg ${inverse ? "text-white" : "text-navy"}`}>
       {title}
     </h2>

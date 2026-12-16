@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { contactHref } from "@/lib/site";
+const mark = "/logo.png";
 
 const links = [
   { label: "Ventures", to: "/ventures" },
@@ -11,7 +12,7 @@ const links = [
 ];
 
 const linkBase =
-  "text-[13px] font-medium tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
+  "inline-flex min-h-11 items-center text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold";
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -71,17 +72,18 @@ const Navbar = () => {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          solid ? "bg-navy/95 backdrop-blur border-b border-white/10" : "bg-transparent"
+          solid ? "bg-navy" : "bg-transparent"
         }`}
       >
         <nav aria-label="Primary" className="container-wide flex h-[72px] items-center justify-between">
           <Link
             to="/"
-            className="flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             aria-label="Evenor Holdings home"
           >
-            <span className="font-display text-white text-lg md:text-xl font-semibold tracking-tight">Evenor Holdings</span>
-                      </Link>
+            <img src={mark} alt="" width={40} height={40} className="h-10 w-10" />
+            <span className="font-display text-white text-xl md:text-[22px] font-medium tracking-tight">Evenor Holdings</span>
+          </Link>
 
           <ul className="hidden lg:flex items-center gap-7">
             {links.map((l) => (
@@ -90,7 +92,7 @@ const Navbar = () => {
                   to={l.to}
                   end={l.to === "/"}
                   className={({ isActive }) =>
-                    `${linkBase} ${isActive && !l.to.includes("#") ? "text-gold" : "text-white/85 hover:text-white"}`
+                    `${linkBase} ${isActive && !l.to.includes("#") ? "text-white underline underline-offset-8" : "text-white/85 hover:text-white"}`
                   }
                 >
                   {l.label}
@@ -98,7 +100,7 @@ const Navbar = () => {
               </li>
             ))}
             <li>
-              <Link to={contactHref("partnership")} className="btn-primary !h-11 !px-5 !text-sm">
+              <Link to={contactHref("partnership")} className="btn-outline-white !min-h-11 !h-11 !px-5 !text-sm">
                 Partner with us
               </Link>
             </li>
@@ -127,7 +129,7 @@ const Navbar = () => {
             className="fixed inset-0 z-50 flex flex-col bg-navy"
           >
             <div className="container-wide flex h-[72px] items-center justify-between">
-              <span className="font-display text-white text-lg font-semibold">Evenor Holdings</span>
+              <span className="flex items-center gap-3"><img src={mark} alt="" width={40} height={40} className="h-10 w-10" /><span className="font-display text-white text-xl font-medium">Evenor Holdings</span></span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -143,14 +145,14 @@ const Navbar = () => {
                   <Link
                     to={l.to}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-[32px] font-semibold leading-tight text-white hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                    className="block py-3 font-display text-[36px] leading-tight text-white hover:text-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
               <li className="mt-auto pb-10 pt-6">
-                <Link to={contactHref("partnership")} onClick={() => setOpen(false)} className="btn-primary w-full">
+                <Link to={contactHref("partnership")} onClick={() => setOpen(false)} className="btn-outline-white w-full">
                   Partner with us
                 </Link>
               </li>

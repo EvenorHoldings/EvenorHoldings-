@@ -66,7 +66,7 @@ const Leadership = () => {
               <div
                 className="mx-auto lg:mx-0 lg:sticky lg:top-32"
               >
-                <div className="relative w-[300px] sm:w-[380px] lg:w-[440px] aspect-[4/5] overflow-hidden shadow-[0_20px_60px_-20px_rgba(11,37,69,0.5)] border-l-4 border-gold">
+                <div className="relative w-[300px] sm:w-[380px] lg:w-[440px] aspect-[4/5] overflow-hidden  border-current">
                   <ResponsiveImage
                     image={CEO_IMAGE}
                     alt="Joachim Urio, Founder & CEO of Evenor Holdings"
@@ -76,14 +76,14 @@ const Leadership = () => {
                 </div>
                 <div className="mt-6">
                   <p className="text-navy font-display text-2xl font-bold">Joachim Urio</p>
-                  <p className="gold-ink text-[11px] font-semibold tracking-[0.22em] uppercase mt-1.5">
+                  <p className="gold-ink text-sm font-semibold tracking-[0.22em] uppercase mt-1.5">
                     Founder & Chief Executive Officer
                   </p>
                   <p className="text-charcoal/75 text-sm mt-2">Cape Town, South Africa</p>
                   <div className="flex items-center gap-5 mt-5 pt-5 border-t border-navy/10">
                     <a
                       href="mailto:joachim@evenor.org"
-                      className="flex items-center gap-2 text-navy hover:text-gold transition-colors text-sm"
+                      className="flex items-center gap-2 text-navy hover:opacity-70 transition-colors text-sm"
                     >
                       <Mail size={16} /> Executive Office
                     </a>
@@ -93,7 +93,6 @@ const Leadership = () => {
 
               <div
               >
-                <p className="gold-label gold-ink mb-4">A note from the founder</p>
                 <h2 className="font-display italic text-navy text-2xl md:text-[28px] leading-snug mb-10">
                   "Africa does not need to be fixed. It needs to be built, with ambition equal to its potential."
                 </h2>
@@ -122,7 +121,6 @@ const Leadership = () => {
         <section className="section-pad bg-smoke">
           <div className="container-wide">
             <div className="text-center mb-14 max-w-3xl mx-auto">
-              <p className="gold-label gold-ink mb-4">Governance</p>
               <h2 className="display-lg text-navy mb-6">
                 How We Hold Ourselves.
               </h2>
@@ -135,9 +133,9 @@ const Leadership = () => {
               {governance.map((g, i) => (
                 <div
                   key={g.title}
-                  className="bg-white p-8 border-l-4 border-gold shadow-[0_4px_24px_rgba(11,37,69,0.06)]"
+                  className="bg-white p-8 border-current "
                 >
-                  <g.icon size={28} className="text-gold mb-4" strokeWidth={1.5} />
+                  <g.icon size={28} className="text-current mb-4" strokeWidth={1.5} />
                   <h3 className="font-display text-xl font-semibold text-navy mb-3">{g.title}</h3>
                   <p className="text-charcoal/75 text-[15px] leading-[1.8] font-light">{g.body}</p>
                 </div>
@@ -150,13 +148,13 @@ const Leadership = () => {
         <section className="py-20 bg-offwhite">
           <div className="container-wide max-w-3xl mx-auto text-center">
             <div className="border-t border-b border-navy/15 py-10">
-              <p className="gold-label gold-ink mb-4">Join Us</p>
+              
               <p className="font-display italic text-navy text-xl md:text-2xl leading-snug mb-4">
-                We are building our team. If you want to help build what comes next, we would love to hear from you.
+                For enquiries about the group and its ventures, contact the office of the CEO.
               </p>
               <p className="text-charcoal/70 text-sm font-light">
                 Written enquiries may be directed to the office of the CEO at{" "}
-                <a href="mailto:joachim@evenor.org" className="text-navy underline underline-offset-4 hover:text-gold transition-colors">
+                <a href="mailto:joachim@evenor.org" className="text-navy underline underline-offset-4 hover:opacity-70 transition-colors">
                   joachim@evenor.org
                 </a>
                 .
@@ -175,7 +173,7 @@ const Leadership = () => {
             <p className="font-display italic text-white text-2xl md:text-[28px] leading-snug">
               "Whatever we put into the world should leave things better than they were."
             </p>
-            <p className="text-gold text-[13px] mt-6 tracking-[0.2em] uppercase font-semibold">
+            <p className="text-current text-[13px] mt-6  font-semibold">
               — Always Better
             </p>
           </div>
