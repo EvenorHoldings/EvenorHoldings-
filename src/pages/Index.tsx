@@ -13,7 +13,7 @@ import CookieConsent from "@/components/LazyCookieConsent";
 const Index = () => (
   <div className="min-h-dvh bg-offwhite">
     <Seo
-      title="Evenor Holdings | Building African Ventures That Change Lives"
+      title="Evenor Holdings | African Ventures That Change Lives"
       description="Evenor Holdings is a Cape Town holding company founded in 2025, building ventures that change lives: Moodies, OSTO, RES360 and Elections Intelligence."
     />
     <Navbar />

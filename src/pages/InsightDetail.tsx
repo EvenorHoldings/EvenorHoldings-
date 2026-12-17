@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PageHero from "@/components/PageHero";
 import Seo from "@/components/Seo";
+import { metaDescription, pageTitle } from "@/lib/site";
 import { IMG } from "@/assets/images";
 import { insights } from "@/data/insights";
 import NotFound from "@/pages/NotFound";
@@ -22,8 +23,8 @@ const InsightDetail = () => {
   return (
     <div className="min-h-dvh bg-offwhite">
       <Seo
-        title={`${article.title} | Evenor Holdings Perspectives`}
-        description={article.dek}
+        title={pageTitle(article.title)}
+        description={metaDescription(article.dek)}
         type="article"
         jsonLd={{
           "@context": "https://schema.org",

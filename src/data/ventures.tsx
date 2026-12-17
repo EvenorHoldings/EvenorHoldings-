@@ -92,7 +92,7 @@ export const ventures: Venture[] = [
     primaryCta: { label: "Visit moodies.life", href: `https://www.moodies.life/?${UTM}` },
     secondaryCta: { label: "Partner with Moodies", href: "/contact?interest=moodies" },
     seo: {
-      title: "Moodies | A Premium, Mood-Led Wellness Shop | Evenor Holdings",
+      title: "Moodies | Mood-Led Wellness Shop | Evenor Holdings",
       description:
         "Moodies is a premium, mood-led wellness shop in South Africa, built and operated by Evenor Holdings. Shop by Uplift, Calm or Balance at moodies.life.",
     },
@@ -142,7 +142,7 @@ export const ventures: Venture[] = [
     primaryCta: { label: "Join the pilot", href: `${OSTO_PILOT_URL}${OSTO_PILOT_URL.includes("?") ? "&" : "?"}${UTM}` },
     secondaryCta: { label: "Visit the OSTO site", href: `https://osto.lovable.app/?${UTM}` },
     seo: {
-      title: "OSTO | Cooking Energy From Filtered Waste Oil | Evenor Holdings",
+      title: "OSTO | Cooking Heat From Waste Oil | Evenor Holdings",
       description:
         "OSTO is a South African cooking appliance that runs on filtered waste engine oil. Household and business pilot programmes are open. An Evenor Holdings venture.",
     },
@@ -176,7 +176,7 @@ export const ventures: Venture[] = [
     primaryCta: { label: "Visit res360.org", href: `https://www.res360.org/?${UTM}` },
     secondaryCta: { label: "Partner with RES360", href: "/contact?interest=res360" },
     seo: {
-      title: "RES360 | Student Accommodation in South Africa | Evenor Holdings",
+      title: "RES360 | Student Accommodation | Evenor Holdings",
       description: "RES360 connects students with residences near South African universities and colleges. Explore accommodation, list a space and plan your rental budget.",
     },
     theme: {
@@ -221,9 +221,9 @@ export const ventures: Venture[] = [
     primaryCta: { label: "Visit Elections Intelligence", href: "https://electionsintelligence.org/" },
     secondaryCta: { label: "Contact us about Elections Intelligence", href: "/contact?interest=elections-intelligence" },
     seo: {
-      title: "Elections Intelligence | Source-Led National Elections Archive | Evenor Holdings",
+      title: "Elections Intelligence | An Evenor Holdings Venture",
       description:
-        "Elections Intelligence is a source-led archive and analytics platform for national elections worldwide, built by Evenor Holdings. Historical archive through 2023.",
+        "Elections Intelligence is a source-led archive and analytics platform for national elections worldwide, built by Evenor Holdings. Archive through 2023.",
     },
     theme: {
       surface: "hsl(var(--navy))",

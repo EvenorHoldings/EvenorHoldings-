@@ -38,7 +38,7 @@ const Leadership = () => {
     <div className="min-h-dvh bg-offwhite">
       <Seo
         title="Joachim Urio, Founder & CEO | Leadership | Evenor Holdings"
-        description="Meet Joachim Urio, who founded Evenor Holdings in Cape Town in 2025 to build African ventures that change lives, and read the principles that guide how the group is run."
+        description="Meet Joachim Urio, who founded Evenor Holdings in Cape Town in 2025 to build African ventures that change lives, and the principles that guide the group."
         type="profile"
         jsonLd={{
           "@context": "https://schema.org",
