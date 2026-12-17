@@ -6,5 +6,5 @@
 - [x] Verify 390px, 1280px and 1440px layouts, mobile menu, links, image credits, local fonts and absence of overflow/runtime errors.
 - [x] Pass all 17 tests and prerender all 24 pages.
 - [x] Deploy the verified redesign to the existing Vercel branch and check www.evenor.org on desktop and mobile.
-- [ ] Align robots.txt with the canonical evenor.org sitemap and verify the existing sitemap URLs.
-- [ ] Deploy the crawler correction to Vercel and verify the live robots.txt and sitemap.xml.
+- [x] Align robots.txt with the canonical evenor.org sitemap and verify the existing sitemap URLs.
+- [x] Deploy the crawler correction to Vercel and verify the live robots.txt and sitemap.xml.
