@@ -38,7 +38,7 @@ const About = () => (
   <div className="min-h-dvh bg-offwhite">
     <Seo
       title="About Evenor Holdings | An Emerging African Holding Company"
-      description="About Evenor Holdings: an emerging holding company founded in Cape Town in 2025, building ventures that change lives across Africa. Our mission, values, journey and what we are building next."
+      description="Evenor Holdings is an emerging holding company founded in Cape Town in 2025, building ventures that change lives across Africa. Our mission and values."
     />
     <Navbar />
 

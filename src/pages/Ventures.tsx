@@ -28,8 +28,8 @@ const jsonLd = {
 const Ventures = () => (
   <PageLayout>
     <Seo
-      title="Ventures | Moodies, OSTO, RES360 and Elections Intelligence | Evenor Holdings"
-      description="The ventures Evenor Holdings builds and operates in South Africa: Moodies, a mood-led wellness shop, OSTO, a cooking appliance that runs on filtered waste oil, RES360, a student accommodation platform, and Elections Intelligence, a source-led archive of national elections."
+      title="Ventures | Four Companies Built by Evenor Holdings"
+      description="The four ventures Evenor Holdings builds and runs in South Africa: Moodies, OSTO, RES360 and Elections Intelligence."
       jsonLd={jsonLd}
     />
     <PageHero

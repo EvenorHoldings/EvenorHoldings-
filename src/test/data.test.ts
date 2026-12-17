@@ -39,6 +39,13 @@ describe("site data", () => {
     for (const k of Object.keys(legalDocs)) expect(locs).toContain(`/legal/${k}`);
   });
 
+  it("keeps venture search titles within 60 characters and descriptions within 160", () => {
+    for (const v of ventures) {
+      expect(v.seo.title.length).toBeLessThanOrEqual(60);
+      expect(v.seo.description.length).toBeLessThanOrEqual(160);
+    }
+  });
+
   it("tags outbound venture links with referral UTMs", () => {
     // Elections Intelligence uses its exact public URL as requested.
     for (const v of ventures.filter((x) => x.slug !== "elections-intelligence")) {

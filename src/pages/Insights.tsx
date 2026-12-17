@@ -26,7 +26,7 @@ const Insights = () => {
     <div className="min-h-dvh bg-offwhite">
       <Seo
         title="Perspectives & Insights | Evenor Holdings"
-        description="Operating perspectives from Evenor Holdings on African corridor logistics, fibre operations, public procurement strategy, downstream fuel reliability and mine-to-port performance."
+        description="Operating perspectives from Evenor Holdings on corridor logistics, fibre operations, procurement strategy, fuel reliability and mine-to-port performance."
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Blog",

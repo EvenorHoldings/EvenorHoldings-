@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import PageHero from "@/components/PageHero";
 import { getSector, sectors } from "@/data/sectors";
 import Seo from "@/components/Seo";
+import { metaDescription } from "@/lib/site";
 import { sourceFor } from "@/assets/images";
 import ResponsiveImage from "@/components/ResponsiveImage";
 
@@ -23,7 +24,7 @@ const Sector = () => {
     <div className="min-h-dvh bg-offwhite">
       <Seo
         title={`${sector.nav} | Evenor Holdings`}
-        description={sector.intro[0]?.slice(0, 200) ?? sector.title}
+        description={metaDescription(sector.intro[0] ?? sector.title)}
         image={sector.heroImage}
         jsonLd={{
           "@context": "https://schema.org",
