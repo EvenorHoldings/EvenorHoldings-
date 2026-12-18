@@ -3,7 +3,7 @@ import calm from "@/assets/ventures/moodies-calm-800.webp";
 import gummies from "@/assets/ventures/moodies-gummies-600.webp";
 import cookies from "@/assets/ventures/moodies-cookies-600.webp";
 import brownie from "@/assets/ventures/moodies-brownie-600.webp";
-import stellenbosch from "@/assets/ventures/res360-stellenbosch-1280.webp";
+import studentResidence from "@/assets/ventures/res360-student-residence-1280.webp";
 
 /** OSTO pilot link; override with VITE_OSTO_PILOT_URL. */
 export const OSTO_PILOT_URL: string =
@@ -185,15 +185,10 @@ export const ventures: Venture[] = [
       accent: "hsl(var(--gold-ink))",
     },
     cover: {
-      src: stellenbosch,
-      alt: "Historic buildings and trees on the Stellenbosch University campus in Stellenbosch, Western Cape",
+      src: studentResidence,
+      alt: "Illustrative student residence with balconies, a leafy courtyard and bicycle parking",
       width: 1280,
       height: 960,
-      credit: {
-        text: "Lourie Pieterse / Wikimedia Commons (CC BY-SA 3.0)",
-        sourceUrl: "https://commons.wikimedia.org/wiki/File:Stellenbosch_university_campus.jpg",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-      },
     },
   },
   {
