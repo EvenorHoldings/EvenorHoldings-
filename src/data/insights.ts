@@ -1,6 +1,8 @@
 export interface Insight {
   slug: string;
   title: string;
+  /** Shorter title for search results when the headline exceeds 60 characters. */
+  searchTitle?: string;
   dek: string;
   sector: "Logistics" | "ICT Infrastructure" | "Management Consulting" | "Petrochemicals" | "Mining Solutions" | "Group";
   date: string; // ISO date of publication
@@ -13,6 +15,7 @@ export const insights: Insight[] = [
   {
     slug: "corridor-thinking-african-logistics",
     title: "Corridor Thinking: Why African Logistics Is Won Between the Nodes",
+    searchTitle: "Corridor Thinking in African Logistics | Evenor Holdings",
     dek: "Ports and terminals attract the capital. Reliability is decided on the road, rail and paperwork between them.",
     sector: "Logistics",
     date: "2026-07-14",
@@ -102,6 +105,7 @@ export const insights: Insight[] = [
   {
     slug: "downstream-fuel-reliability",
     title: "Downstream Reliability: Storage, Compliance and the Cost of Being Out of Stock",
+    searchTitle: "Downstream Fuel Reliability | Evenor Holdings",
     dek: "In fuel distribution, availability is the product. Everything else is logistics detail.",
     sector: "Petrochemicals",
     date: "2026-03-10",
@@ -131,6 +135,7 @@ export const insights: Insight[] = [
   {
     slug: "mine-to-port-optimisation",
     title: "Mine to Port: Optimising the Chain That Actually Sets Realised Price",
+    searchTitle: "Mine to Port: What Sets Realised Price | Evenor Holdings",
     dek: "Extraction efficiency is a mining question. Realised value is a logistics and compliance question.",
     sector: "Mining Solutions",
     date: "2026-01-27",

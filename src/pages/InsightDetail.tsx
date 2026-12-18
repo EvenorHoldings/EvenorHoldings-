@@ -23,7 +23,7 @@ const InsightDetail = () => {
   return (
     <div className="min-h-dvh bg-offwhite">
       <Seo
-        title={pageTitle(article.title)}
+        title={article.searchTitle ?? pageTitle(article.title)}
         description={metaDescription(article.dek)}
         type="article"
         jsonLd={{

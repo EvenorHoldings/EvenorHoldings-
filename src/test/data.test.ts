@@ -4,6 +4,8 @@ import { sectors } from "@/data/sectors";
 import { sectorNav } from "@/data/sectorNav";
 import { ventures } from "@/data/ventures";
 import { legalDocs } from "@/data/legal";
+import { insights } from "@/data/insights";
+import { pageTitle } from "@/lib/site";
 import { buildSitemap, ORIGIN, siteRoutes } from "../../scripts/generate-sitemap.mjs";
 
 describe("site data", () => {
@@ -44,6 +46,10 @@ describe("site data", () => {
       expect(v.seo.title.length).toBeLessThanOrEqual(60);
       expect(v.seo.description.length).toBeLessThanOrEqual(160);
     }
+  });
+
+  it("keeps every article search title within 60 characters", () => {
+    for (const a of insights) expect((a.searchTitle ?? pageTitle(a.title)).length).toBeLessThanOrEqual(60);
   });
 
   it("tags outbound venture links with referral UTMs", () => {
